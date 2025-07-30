@@ -1,0 +1,7 @@
+export enum STATUS {
+  LOADING = "LOADING",
+  SEARCHING = "SEARCHING",
+  SUCCESS = "SUCCESS",
+  ERROR = "ERROR",
+  IDLE = "IDLE",
+}
