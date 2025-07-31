@@ -18,7 +18,7 @@ const TreeView: FC<TreeViewProps> = ({ node, foundNode, level = 0 }) => {
   if (!node) return null;
 
   return (
-    <dl style={{ marginLeft: `${level * 10}px` }}>
+    <dl style={{ marginLeft: `${level * 10}px` }} data-testid="tree-view">
       <button
         onClick={() => hasChildren && setIsExpanded(!isExpanded)}
         className={`p-2 my-0.5 w-full text-left cursor-pointer rounded-sm ${

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { TreeNode } from "../entities/tree";
-import { STATUS } from "../entities/status";
-import api from "../api/getData";
-import { attachTreeNodesToIds } from "../utils/treeNodes";
+import { TreeNode } from "../../entities/tree";
+import { STATUS } from "../../entities/status";
+import api from "../../api/getData";
+import { attachTreeNodesToIds } from "../../utils/treeNodes";
 
 const useLoadData = () => {
   const [treeData, setTreeData] = useState<TreeNode | null>(null);
@@ -15,10 +15,9 @@ const useLoadData = () => {
         const data = response;
         const treeNodes = attachTreeNodesToIds(data.set);
         setTreeData(treeNodes);
+        setStatus(STATUS.SUCCESS);
       } catch (error) {
         setStatus(STATUS.ERROR);
-      } finally {
-        setStatus(STATUS.SUCCESS);
       }
     };
 

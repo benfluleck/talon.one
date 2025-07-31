@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import App from "./App";
 
 test("renders assignment heading", () => {
@@ -26,7 +26,7 @@ test("renders loader when status is loading", () => {
 });
 
 test("renders tree view when filteredData is available", async () => {
-  const useSearchDataSpy = jest.requireActual("./hooks/useSearchData");
+  const useSearchDataSpy = jest.requireActual("./hooks/useSearchData/useSearchData");
   jest.spyOn(useSearchDataSpy, "default").mockReturnValue({
     searchValue: "",
     filteredData: {

@@ -3,7 +3,7 @@ import { STATUS } from "./entities/status";
 import Loader from "./components/Loader/Loader";
 import TreeView from "./components/TreeView/TreeView";
 import Input from "./components/Input/Input";
-import useSearchData from "./hooks/useSearchData";
+import useSearchData from "./hooks/useSearchData/useSearchData";
 
 const App: React.FC = () => {
   const { searchValue, filteredData, status, handleChange } = useSearchData();

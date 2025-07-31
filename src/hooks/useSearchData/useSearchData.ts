@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import debounce from "lodash.debounce";
-import { TreeNode } from "../entities/tree";
-import { STATUS } from "../entities/status";
-import { filterTreeByName } from "../utils/treeNodes";
-import useLoadData from "./useLoadData";
+import { TreeNode } from "../../entities/tree";
+import { STATUS } from "../../entities/status";
+import { filterTreeByName } from "../../utils/treeNodes";
+import useLoadData from "../useLoadData/useLoadData";
 
 const useSearchData = () => {
   const { status, treeData, setStatus } = useLoadData();
@@ -32,7 +32,7 @@ const useSearchData = () => {
     }
 
     findNodes();
-  }, [searchValue, treeData]);
+  }, [searchValue, treeData, setStatus]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     debouncedSearch(e.target.value);
