@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import debounce from "lodash.debounce";
 import { TreeNode } from "../../entities/tree";
-import { STATUS } from "../../entities/status";
 import { filterTreeByName } from "../../utils/treeNodes";
 import useLoadData from "../useLoadData/useLoadData";
 
@@ -11,40 +10,33 @@ const useSearchData = () => {
   const [filteredData, setFilteredData] = useState<TreeNode | null>(null);
 
   useEffect(() => {
-    const findNodes = async () => {
-      try {
-        setStatus(STATUS.SEARCHING);
-        if (!treeData) {
-          setFilteredData(null);
-          return;
-        }
-        const result = filterTreeByName(treeData, searchValue);
-        setFilteredData(result);
-      } catch (error) {
-        setStatus(STATUS.ERROR);
-        console.log(error);
-      }
-    };
-
     if (searchValue === "") {
       setFilteredData(treeData);
       return;
     }
+    try {
+      if (!treeData) {
+        setFilteredData(null);
+        return;
+      }
 
-    findNodes();
-  }, [searchValue, treeData, setStatus]);
+      debouncedSearch(treeData, searchValue);
+    } catch (error) {
+      console.log(error);
+    }
+  }, [searchValue, treeData]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    debouncedSearch(e.target.value);
+    setSearchValue(e.target.value);
     if (e.target.value === "") {
       setSearchValue("");
-      setStatus(STATUS.SUCCESS);
     }
   };
 
-  const debouncedSearch = debounce((searchTerm) => {
-    setSearchValue(searchTerm);
-  }, 300);
+  const debouncedSearch = debounce((treeData, searchValue) => {
+    const result = filterTreeByName(treeData, searchValue);
+    setFilteredData(result);
+  }, 800);
 
   return {
     searchValue,

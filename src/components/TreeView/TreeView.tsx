@@ -13,7 +13,7 @@ const TreeView: FC<TreeViewProps> = ({ node, foundNode, level = 0 }) => {
   const { id, type, name, elements } = node;
 
   const isSet = type === "SET";
-  const hasChildren = isSet && elements && elements.length > 0;
+  const hasChildren = elements && elements.length > 0;
 
   if (!node) return null;
 
@@ -27,18 +27,21 @@ const TreeView: FC<TreeViewProps> = ({ node, foundNode, level = 0 }) => {
             : "bg-yellow-100 border border-yellow-700"
         }`}
       >
-        {hasChildren && (!isExpanded ? '▼' : '▶')}<strong> {name}</strong>
+        {hasChildren && (!isExpanded ? "▼" : "▶")}
+        <strong> {name}</strong>
         {node.id && <span> {id}</span>}
       </button>
       <dt>
-        {!isExpanded && hasChildren && node.elements?.map((child) => (
-          <TreeView
-            key={child.id}
-            node={child}
-            foundNode={foundNode}
-            level={level + 1}
-          />
-        ))}
+        {!isExpanded &&
+          hasChildren &&
+          node.elements?.map((child) => (
+            <TreeView
+              key={child.id}
+              node={child}
+              foundNode={foundNode}
+              level={level + 1}
+            />
+          ))}
       </dt>
     </dl>
   );
