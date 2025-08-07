@@ -3,11 +3,10 @@ import { TreeNode } from "../../entities/tree";
 
 type TreeViewProps = {
   node: TreeNode;
-  foundNode?: TreeNode;
   level?: number;
 };
 
-const TreeView: FC<TreeViewProps> = ({ node, foundNode, level = 0 }) => {
+const TreeView: FC<TreeViewProps> = ({ node, level = 0 }) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
 
   const { id, type, name, elements } = node;
@@ -38,7 +37,6 @@ const TreeView: FC<TreeViewProps> = ({ node, foundNode, level = 0 }) => {
             <TreeView
               key={child.id}
               node={child}
-              foundNode={foundNode}
               level={level + 1}
             />
           ))}
